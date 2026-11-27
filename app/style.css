@@ -1,0 +1,233 @@
+/* Japan in Figures — the site's look.
+   Original design: warm paper background, ink text, one vermilion
+   accent (a nod to the rising-sun red, drawn our own way), deep blue
+   as the second colour. System fonts only; nothing is fetched. */
+
+:root {
+  --paper: #f7f3ea;
+  --surface: #fffdf7;
+  --ink: #2b2620;
+  --muted: #6b6257;
+  --line: #e3ddd2;
+  --accent: #b3402e;
+  --accent-dark: #8f2f20;
+  --blue: #2e4a62;
+  --focus: #1d4ed8;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Header and navigation */
+.site-header {
+  background: var(--ink);
+  color: #f7f3ea;
+  padding: 14px 20px 0;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 1020px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  transform: translateY(4px);
+}
+.brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #f7f3ea;
+  text-decoration: none;
+}
+.brand-tag {
+  font-size: 0.85rem;
+  color: #cfc6b8;
+}
+.site-nav {
+  max-width: 1020px;
+  margin: 10px auto 0;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  color: #e8e1d4;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.95rem;
+}
+.nav-link:hover { background: #3a332b; color: #fff; }
+.nav-link.active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Page body */
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+.lede { font-size: 1.12rem; color: #453e34; max-width: 62ch; margin: 0 0 16px; }
+.meta { font-size: 0.9rem; color: var(--muted); }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 6px 0 0; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+.source { font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; }
+
+.hero {
+  border-bottom: 3px solid var(--accent);
+  padding: 10px 0 18px;
+  margin-bottom: 24px;
+}
+.hero h1 { font-size: 2.3rem; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0;
+}
+.card-label { font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; }
+.card-value { font-size: 1.5rem; font-weight: 800; margin: 0 0 4px; line-height: 1.15; }
+.card-note { font-size: 0.88rem; color: var(--muted); margin: 0; }
+a.card { text-decoration: none; color: inherit; display: block; }
+a.card:hover { border-color: var(--accent); }
+
+.year-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.year-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.year-btn:hover { border-color: var(--accent); }
+.year-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 4px; }
+.tab {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+}
+.tab.active { background: var(--ink); border-color: var(--ink); color: #f7f3ea; }
+
+.currency-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.pill {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 600;
+}
+.pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.chart { margin: 12px 0 4px; }
+.chart svg { width: 100%; height: auto; display: block; }
+
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { background: #f1ece1; font-size: 0.88rem; }
+th button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+th button:hover { color: var(--accent); }
+tbody tr:hover { background: #faf6ec; }
+
+.filter-label { display: block; font-weight: 600; margin-top: 12px; }
+.filter-label input {
+  display: block;
+  margin-top: 6px;
+  width: min(100%, 320px);
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.watch { padding-left: 20px; }
+.watch li { margin-bottom: 10px; }
+
+.sources-table td:first-child { width: 38%; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 20px 28px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .hero h1 { font-size: 1.8rem; }
+  h1 { font-size: 1.55rem; }
+  main { padding: 14px 14px 36px; }
+  .panel { padding: 16px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card-value { font-size: 1.25rem; }
+  .site-nav { gap: 0; }
+  .nav-link { padding: 8px 9px; font-size: 0.88rem; }
+  .brand-tag { display: none; }
+}
+@media (max-width: 420px) {
+  .grid { grid-template-columns: 1fr; }
+}
